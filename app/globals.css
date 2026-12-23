@@ -260,9 +260,15 @@ body.dashboard-form-lock {
   }
 }
 
-/* Force sharp edges sitewide, but exclude AR pages */
+/* Force sharp edges sitewide, but exclude AR pages and Rhode-style PDP */
 @layer base {
-  body:not(.ar-radius) *, body:not(.ar-radius) *::before, body:not(.ar-radius) *::after {
+  body:not(.ar-radius) *:not(.pdp-rhode):not(.pdp-rhode *),
+  body:not(.ar-radius) *:not(.pdp-rhode):not(.pdp-rhode *)::before,
+  body:not(.ar-radius) *:not(.pdp-rhode):not(.pdp-rhode *)::after {
     border-radius: 0 !important;
   }
+}
+
+.pdp-rhode section {
+  padding-inline: 0;
 }
