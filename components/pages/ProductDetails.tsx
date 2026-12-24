@@ -1565,7 +1565,39 @@ export default function ProductDetails({ data }: { data?: any }) {
 
   const [showAllReviews, setShowAllReviews] = useState(false);
   const [activeLayerStep, setActiveLayerStep] = useState(0);
+  const [selectedRoutineKeys, setSelectedRoutineKeys] = useState<string[]>([]);
   const editorialCarouselRef = useRef<HTMLDivElement | null>(null);
+  const heroGridRef = useRef<HTMLElement | null>(null);
+  const buyBoxRef = useRef<HTMLDivElement | null>(null);
+
+  // Smoothly scroll right-hand Buy Box first (down -> then page down; up -> page up to hero -> then Buy Box up)
+  useEffect(() => {
+    const gridEl = heroGridRef.current;
+    if (!gridEl) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (typeof window === "undefined" || window.innerWidth < 1024) return;
+      const buyBox = buyBoxRef.current;
+      if (!buyBox) return;
+      const maxScroll = buyBox.scrollHeight - buyBox.clientHeight;
+      if (maxScroll <= 2) return;
+
+      const rect = gridEl.getBoundingClientRect();
+      if (rect.top < -20 || rect.top > 180) return;
+
+      const dy = e.deltaY;
+      if (dy > 0 && buyBox.scrollTop < maxScroll - 2) {
+        e.preventDefault();
+        buyBox.scrollTop = Math.min(maxScroll, buyBox.scrollTop + dy);
+      } else if (dy < 0 && buyBox.scrollTop > 2 && window.scrollY <= 140) {
+        e.preventDefault();
+        buyBox.scrollTop = Math.max(0, buyBox.scrollTop + dy);
+      }
+    };
+
+    gridEl.addEventListener("wheel", onWheel, { passive: false });
+    return () => gridEl.removeEventListener("wheel", onWheel);
+  }, []);
 
   const editorialGallery = useMemo(() => {
     const base = [
@@ -1626,9 +1658,9 @@ export default function ProductDetails({ data }: { data?: any }) {
       <div className="w-full pt-20 sm:pt-24 pb-3 md:pb-4" data-bg-key="hero">
         <div className="w-full px-2 sm:px-3">
           {/* 50/50 Split Hero Grid */}
-          <section className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2 items-stretch">
+          <section ref={heroGridRef} className="grid grid-cols-1 gap-2 sm:gap-3 lg:grid-cols-2 items-stretch">
             {/* LEFT COLUMN: Rounded Hero Image + Floating Bottom-Left Vertical Thumbnails */}
-            <div className="lg:h-full">
+            <div className="lg:h-[calc(100vh-110px)] lg:min-h-[580px] lg:max-h-[820px]">
               <div
                 ref={heroRef}
                 onMouseEnter={() => {
@@ -1641,7 +1673,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                     setActiveImage(0);
                   }
                 }}
-                className="relative w-full aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[560px] overflow-hidden rounded-[6px] bg-[#f3f2ef] select-none touch-pan-y group"
+                className="relative w-full aspect-[4/5] lg:aspect-auto lg:h-full overflow-hidden rounded-[6px] bg-[#f3f2ef] select-none touch-pan-y group"
                 style={{ WebkitUserSelect: "none", userSelect: "none" }}
               >
                 {heroSrc && (
@@ -1735,18 +1767,24 @@ export default function ProductDetails({ data }: { data?: any }) {
               )}
             </div>
 
-            {/* RIGHT COLUMN: Warm Off-White Buy Box (#f3f2ef) */}
-            <div className="flex flex-col justify-start rounded-[6px] bg-[#f3f2ef] p-6 sm:p-8 lg:p-10 lg:min-h-[560px]">
+            {/* RIGHT COLUMN: Warm Off-White Buy Box (#f3f2ef) with internal scroll matching Rhode */}
+            <div
+              ref={buyBoxRef}
+              className="flex flex-col justify-start rounded-[6px] bg-[#f3f2ef] p-6 sm:p-8 lg:p-10 lg:h-[calc(100vh-110px)] lg:min-h-[580px] lg:max-h-[820px] lg:overflow-y-auto scrollbar-visible"
+            >
               <div className="space-y-5">
                 {/* Title + Subtitle + Rating */}
                 <header className="space-y-2.5">
-                  <h1 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-[1.1] text-neutral-900 lowercase">
+                  <h1
+                    className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.05] text-[#635e58] lowercase"
+                    style={{ fontFamily: "'Russo One', sans-serif" }}
+                  >
                     {p.title}
                   </h1>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-600">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.06em] text-[#5e5953]">
                         {p.subtitle || p.finish || "THE SIGNATURE LIP LAYER"}
                       </span>
                       {Array.isArray(p.badges) && p.badges.length > 0 && (() => {
@@ -1755,7 +1793,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                           ? firstBadge.label ?? firstBadge.name ?? firstBadge.title
                           : firstBadge;
                         return typeof label === "string" && label.trim() ? (
-                          <span className="inline-flex items-center rounded-full bg-neutral-700 px-2.5 py-0.5 text-[10px] font-medium lowercase tracking-wide text-white">
+                          <span className="inline-flex items-center rounded-full bg-[#635e58] px-3 py-0.5 text-[11px] font-semibold lowercase tracking-wide text-white">
                             {label}
                           </span>
                         ) : null;
@@ -1765,7 +1803,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                     <button
                       type="button"
                       onClick={() => reviewsRef.current?.scrollIntoView({ behavior: "smooth" })}
-                      className="inline-flex items-center gap-1.5 text-xs text-neutral-700 hover:text-neutral-950 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 text-sm text-[#5e5953] hover:text-neutral-950 transition-colors cursor-pointer"
                     >
                       <RatingStars value={p.rating} />
                       <span className="font-medium">({reviewCount})</span>
@@ -1807,9 +1845,11 @@ export default function ProductDetails({ data }: { data?: any }) {
                 {!!p.shades?.length && (
                   <section className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="text-xs font-medium text-neutral-800">
-                        <span className="text-neutral-500">Shade: </span>
-                        <span className="font-semibold">{activeShadeLabel}</span>
+                      <div className="font-sans text-sm sm:text-base font-medium text-[#5e5953]">
+                        <span>Shade: </span>
+                        <span className="font-bold text-[#4a4540] border-b border-neutral-500 pb-0.5">
+                          {activeShadeLabel}
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         {isSelectedShadeOutOfStock && (
@@ -1966,79 +2006,251 @@ export default function ProductDetails({ data }: { data?: any }) {
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
+                  {/* Payment & Delivery Subtext */}
+                  <p className="text-[11px] text-neutral-600 text-center sm:text-left">
+                    Complimentary shipping on orders above ₹999 · UPI, Cards &amp; Cash on Delivery available.
+                  </p>
                 </section>
 
-                {/* Rhode-style 3 Collapsible Accordions */}
+                {/* COMPLETE YOUR ROUTINE (Rhode-style multi-select cards + bottom-right CTA) */}
+                {!!relatedProducts.length && (() => {
+                  const routineItems = relatedProducts.slice(0, 3).map((rp, idx) => {
+                    const rpHero = pickProductImage(rp);
+                    const rpCurrency = rp.pricing?.currency === "INR" || !rp.pricing?.currency ? "₹" : (rp.currency || p.currency || "₹");
+                    const rawRpPrice = Number(rp.pricing?.price ?? rp.price ?? rp.basePrice);
+                    const rpPrice = Number.isFinite(rawRpPrice) && rawRpPrice > 0 ? rawRpPrice : 899;
+                    const rpKey = rp.slug || rp.id || `routine-${idx}`;
+                    return { rp, rpHero, rpCurrency, rpPrice, rpKey };
+                  });
+
+                  const selectedItems = routineItems.filter((item) => selectedRoutineKeys.includes(item.rpKey));
+                  const selectedTotal = selectedItems.reduce((sum, item) => sum + item.rpPrice, 0);
+
+                  const toggleRoutineKey = (key: string) => {
+                    setSelectedRoutineKeys((prev) =>
+                      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+                    );
+                  };
+
+                  const handleAddSelectedRoutine = () => {
+                    if (!selectedItems.length) return;
+                    selectedItems.forEach(({ rp, rpHero, rpCurrency, rpPrice, rpKey }) => {
+                      addToCart({
+                        key: rpKey,
+                        id: rp.id || rpKey,
+                        slug: rp.slug || rp.id,
+                        name: rp.name || rp.title || "Product",
+                        productName: rp.name || rp.title || "Product",
+                        price: rpPrice,
+                        currency: rpCurrency,
+                        image: rpHero,
+                        thumb: rpHero,
+                        quantity: 1,
+                      });
+                    });
+                    toast.success(`${selectedItems.length} routine item${selectedItems.length > 1 ? "s" : ""} added to bag`);
+                    setSelectedRoutineKeys([]);
+                    openDrawer("cart");
+                  };
+
+                  return (
+                    <section className="pt-4 border-t border-neutral-300/80 space-y-3">
+                      <h3 className="font-sans text-sm sm:text-base font-bold uppercase tracking-[0.06em] text-[#5e5953]">
+                        COMPLETE YOUR ROUTINE
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {routineItems.map(({ rp, rpHero, rpCurrency, rpPrice, rpKey }) => {
+                          const isChecked = selectedRoutineKeys.includes(rpKey);
+                          return (
+                            <div
+                              key={rpKey}
+                              onClick={() => toggleRoutineKey(rpKey)}
+                              className={`flex items-stretch gap-3 rounded-[10px] bg-white p-3 border transition-all cursor-pointer ${
+                                isChecked ? "border-neutral-900 ring-1 ring-neutral-900" : "border-black/5 hover:border-neutral-300"
+                              }`}
+                            >
+                              <div className="h-16 w-12 flex-shrink-0 overflow-hidden rounded-[6px] bg-[#f7f6f3] flex items-center justify-center">
+                                <img
+                                  src={rpHero}
+                                  alt={rp.name || "Routine item"}
+                                  className="h-full w-full object-cover"
+                                  loading="lazy"
+                                />
+                              </div>
+
+                              <div className="flex flex-1 flex-col justify-between min-w-0">
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <Link
+                                      to={`/product/${rp.slug || rp.id || ""}`}
+                                      onClick={(e) => e.stopPropagation()}
+                                      className="font-sans text-[11px] font-bold uppercase tracking-wide text-[#4a4540] line-clamp-1 hover:underline"
+                                    >
+                                      {rp.name}
+                                    </Link>
+                                    <p className="font-sans text-[11px] text-[#6e6962] line-clamp-1 mt-0.5">
+                                      {rp.finish || "Couture lip essential"}
+                                    </p>
+                                  </div>
+                                  <span
+                                    aria-hidden="true"
+                                    className={`h-5 w-5 flex-shrink-0 rounded-[4px] border flex items-center justify-center text-[11px] font-bold transition-colors ${
+                                      isChecked
+                                        ? "bg-neutral-900 border-neutral-900 text-white"
+                                        : "border-neutral-400 bg-white text-transparent"
+                                    }`}
+                                  >
+                                    ✓
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center justify-between gap-2 mt-2">
+                                  <span className="font-sans text-xs font-bold text-[#4a4540]">
+                                    {rpCurrency}{rpPrice.toLocaleString("en-IN")}
+                                  </span>
+                                  <span className="font-sans text-[11px] text-[#5e5953] border-b border-neutral-400/70 leading-tight truncate max-w-[90px]">
+                                    {rp.shades?.[0]?.name || "signature"}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+
+                      <div className="flex justify-end pt-1">
+                        <button
+                          type="button"
+                          onClick={handleAddSelectedRoutine}
+                          disabled={!selectedItems.length}
+                          className={`rounded-full px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] transition-all ${
+                            selectedItems.length
+                              ? "bg-neutral-900 text-white hover:bg-neutral-800 cursor-pointer"
+                              : "border border-neutral-400/70 text-neutral-400 bg-transparent cursor-not-allowed"
+                          }`}
+                        >
+                          {selectedItems.length
+                            ? `ADD ${selectedItems.length} ITEM${selectedItems.length > 1 ? "S" : ""} — ${p.currency}${selectedTotal.toLocaleString("en-IN")}`
+                            : "SELECT ITEMS"}
+                        </button>
+                      </div>
+                    </section>
+                  );
+                })()}
+
+                {/* Rhode-style Collapsible Accordions with circular + / - icons */}
                 <section className="pt-2">
                   <Accordion type="single" collapsible defaultValue="benefits" className="w-full border-t border-neutral-300/80">
                     <AccordionItem value="benefits" className="border-b border-neutral-300/80">
-                      <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-800 hover:no-underline py-3.5">
-                        BENEFITS
+                      <AccordionTrigger className="group font-sans text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] text-[#5e5953] hover:no-underline py-4 [&>svg]:hidden">
+                        <span>BENEFITS</span>
+                        <span className="h-5 w-5 rounded-full bg-[#7a756f] text-white text-sm font-bold leading-none flex items-center justify-center flex-shrink-0">
+                          <span className="group-data-[state=open]:hidden">+</span>
+                          <span className="hidden group-data-[state=open]:inline">−</span>
+                        </span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-xs sm:text-sm text-neutral-600 pb-4">
-                        {p.benefits?.length ? (
-                          <ul className="list-disc pl-4 space-y-1.5">
-                            {p.benefits.map((b, i) => (
-                              <li key={i}>{b}</li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p>{p.subtitle || "Weightless, nourishing pigment crafted for everyday comfort."}</p>
-                        )}
+                      <AccordionContent className="text-sm text-neutral-600 pb-4">
+                        <ul className="list-disc pl-4 space-y-1.5">
+                          {(p.benefits?.length && p.benefits.length >= 2
+                            ? p.benefits
+                            : [
+                                ...(p.benefits || []),
+                                "Rich, buildable pigment calibrated specifically for Indian skin undertones.",
+                                "Weightless, cushiony comfort that lasts up to 12 hours without feathering or dryness.",
+                                "100% Vegan, Cruelty-Free, Paraben-Free, and Dermatologically Tested.",
+                              ]
+                          ).map((b, i) => (
+                            <li key={i}>{b}</li>
+                          ))}
+                        </ul>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="application" className="border-b border-neutral-300/80">
-                      <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-800 hover:no-underline py-3.5">
-                        APPLICATION
+                      <AccordionTrigger className="group font-sans text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] text-[#5e5953] hover:no-underline py-4 [&>svg]:hidden">
+                        <span>APPLICATION</span>
+                        <span className="h-5 w-5 rounded-full bg-[#7a756f] text-white text-sm font-bold leading-none flex items-center justify-center flex-shrink-0">
+                          <span className="group-data-[state=open]:hidden">+</span>
+                          <span className="hidden group-data-[state=open]:inline">−</span>
+                        </span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-xs sm:text-sm text-neutral-600 pb-4">
-                        {p.how_to_use?.length ? (
-                          <ol className="list-decimal pl-4 space-y-1.5">
-                            {p.how_to_use.map((step, i) => (
-                              <li key={i}>{step}</li>
-                            ))}
-                          </ol>
-                        ) : (
-                          <p>Glide directly onto clean lips from the center outward. Layer for richer payoff.</p>
-                        )}
+                      <AccordionContent className="text-sm text-neutral-600 pb-4">
+                        <ol className="list-decimal pl-4 space-y-1.5">
+                          {(p.how_to_use?.length && p.how_to_use.length >= 2
+                            ? p.how_to_use
+                            : [
+                                ...(p.how_to_use || []),
+                                "Start with clean, dry lips for maximum pigment grip.",
+                                "Glide smoothly from the center of the lips outward in one effortless swipe.",
+                                "Layer a second coat for deeper editorial intensity or blot softly for a diffused stain.",
+                              ]
+                          ).map((step, i) => (
+                            <li key={i}>{step}</li>
+                          ))}
+                        </ol>
                       </AccordionContent>
                     </AccordionItem>
 
                     <AccordionItem value="ingredients" className="border-b border-neutral-300/80">
-                      <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-800 hover:no-underline py-3.5">
-                        KEY INGREDIENTS
+                      <AccordionTrigger className="group font-sans text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] text-[#5e5953] hover:no-underline py-4 [&>svg]:hidden">
+                        <span>KEY INGREDIENTS</span>
+                        <span className="h-5 w-5 rounded-full bg-[#7a756f] text-white text-sm font-bold leading-none flex items-center justify-center flex-shrink-0">
+                          <span className="group-data-[state=open]:hidden">+</span>
+                          <span className="hidden group-data-[state=open]:inline">−</span>
+                        </span>
                       </AccordionTrigger>
-                      <AccordionContent className="text-xs sm:text-sm text-neutral-600 pb-4">
-                        {p.ingredients_highlight?.length ? (
-                          <ul className="space-y-2">
-                            {p.ingredients_highlight.map((it, i) => (
-                              <li key={i}>
-                                <strong className="font-semibold text-neutral-800">{it.name}:</strong> {it.why}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p>Formulated with skin-loving hydrators and weightless pure pigments.</p>
-                        )}
+                      <AccordionContent className="text-sm text-neutral-600 pb-4">
+                        <ul className="space-y-2">
+                          {(p.ingredients_highlight?.length && p.ingredients_highlight.length >= 2
+                            ? p.ingredients_highlight
+                            : [
+                                ...(p.ingredients_highlight || []),
+                                { name: "Hyaluronic Acid", why: "Draws in and locks moisture to keep lips plump and smooth." },
+                                { name: "Plant Squalane", why: "Delivers weightless silk-like slip with zero stickiness." },
+                                { name: "Shea Butter & Vitamin E", why: "Nourishes, conditions, and protects the lip barrier all day." },
+                              ]
+                          ).map((it, i) => (
+                            <li key={i}>
+                              <strong className="font-semibold text-neutral-800">{it.name}:</strong> {it.why}
+                            </li>
+                          ))}
+                        </ul>
                       </AccordionContent>
                     </AccordionItem>
 
-                    {!!p.faqs?.length && (
-                      <AccordionItem value="faqs" className="border-b border-neutral-300/80">
-                        <AccordionTrigger className="text-[11px] font-semibold uppercase tracking-[0.16em] text-neutral-800 hover:no-underline py-3.5">
-                          FAQS
-                        </AccordionTrigger>
-                        <AccordionContent className="text-xs sm:text-sm text-neutral-600 pb-4 space-y-3">
-                          {p.faqs.map((f, i) => (
-                            <div key={i}>
-                              <p className="font-semibold text-neutral-800">{f.q}</p>
-                              <p className="mt-0.5">{f.a}</p>
-                            </div>
-                          ))}
-                        </AccordionContent>
-                      </AccordionItem>
-                    )}
+                    <AccordionItem value="faqs" className="border-b border-neutral-300/80">
+                      <AccordionTrigger className="group font-sans text-sm sm:text-[15px] font-bold uppercase tracking-[0.04em] text-[#5e5953] hover:no-underline py-4 [&>svg]:hidden">
+                        <span>FAQS</span>
+                        <span className="h-5 w-5 rounded-full bg-[#7a756f] text-white text-sm font-bold leading-none flex items-center justify-center flex-shrink-0">
+                          <span className="group-data-[state=open]:hidden">+</span>
+                          <span className="hidden group-data-[state=open]:inline">−</span>
+                        </span>
+                      </AccordionTrigger>
+                      <AccordionContent className="text-sm text-neutral-600 pb-4 space-y-3">
+                        {(p.faqs?.length
+                          ? p.faqs
+                          : [
+                              {
+                                q: "Is this shade suitable for Indian skin tones?",
+                                a: "Yes — every Cevonne shade is formulated with warm, neutral, and golden Indian undertones in mind so it never turns ashy or grey.",
+                              },
+                              {
+                                q: "Is it vegan and cruelty-free?",
+                                a: "100% yes. All Cevonne formulas are vegan, cruelty-free, paraben-free, and talc-free.",
+                              },
+                              {
+                                q: "Can I try the shade before buying?",
+                                a: "Yes! Tap 'Virtual Try On' on the product photo to preview the shade live on your lips.",
+                              },
+                            ]
+                        ).map((f, i) => (
+                          <div key={i}>
+                            <p className="font-semibold text-neutral-800">{f.q}</p>
+                            <p className="mt-0.5">{f.a}</p>
+                          </div>
+                        ))}
+                      </AccordionContent>
+                    </AccordionItem>
                   </Accordion>
                 </section>
               </div>
