@@ -119,78 +119,91 @@ const RatingStars = ({ value = 0 }) => {
 
 
 
-/* Ultra-smooth crossfade + subtle zoom (images ignore pointer events so clicks reach the chip) */
-const fadeMs = 420;
-function SmoothImage({ src, alt, className = "" }) {
-  const [current, setCurrent] = useState(src || "");
-  const [incoming, setIncoming] = useState("");
-  const [isTransitioning, setIsTransitioning] = useState(false);
+/* Ultra-smooth crossfade + optional top-to-bottom slide reveal (zero snap on settle) */
+function SmoothImage({
+  src,
+  alt,
+  className = "",
+  variant = "fade",
+  durationMs = 420,
+}: {
+  src?: string;
+  alt?: string;
+  className?: string;
+  variant?: "fade" | "slideDown" | "slideLeft";
+  durationMs?: number;
+}) {
+  const [layers, setLayers] = useState<Array<{ id: number; src: string; animate: boolean }>>(() =>
+    src ? [{ id: 1, src, animate: false }] : []
+  );
+  const nextIdRef = useRef(2);
 
   useEffect(() => {
-    if (!src || src === current) return;
+    if (!src) return;
     let active = true;
     const img = new Image();
     img.onload = () => {
-      if (active) setIncoming(src);
+      if (!active) return;
+      setLayers((prev) => {
+        const top = prev[prev.length - 1];
+        if (top?.src === src) return prev;
+        const id = nextIdRef.current++;
+        // Keep previous base layer + new animating top layer
+        return top ? [{ ...top, animate: false }, { id, src, animate: true }] : [{ id, src, animate: false }];
+      });
     };
     img.src = src;
     return () => {
       active = false;
     };
-  }, [src, current]);
+  }, [src]);
 
   useEffect(() => {
-    if (!incoming) return;
-    setIsTransitioning(false);
-    let raf1 = 0;
-    let raf2 = 0;
-    raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => setIsTransitioning(true));
-    });
+    if (layers.length <= 1) return;
     const t = setTimeout(() => {
-      setCurrent(incoming);
-      setIncoming("");
-      setIsTransitioning(false);
-    }, fadeMs);
-    return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
-      clearTimeout(t);
-    };
-  }, [incoming]);
+      setLayers((prev) => (prev.length > 1 ? [prev[prev.length - 1]] : prev));
+    }, durationMs + 40);
+    return () => clearTimeout(t);
+  }, [layers, durationMs]);
 
-  const transitionStyle = {
-    transition: `opacity ${fadeMs}ms cubic-bezier(0.22, 1, 0.36, 1), transform ${fadeMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-  };
+  const animName =
+    variant === "slideDown"
+      ? "pdpSlideDownIn"
+      : variant === "slideLeft"
+        ? "pdpSlideFromRightIn"
+        : "pdpFadeZoomIn";
 
   return (
     <div className={`relative overflow-hidden ${className}`}>
-      {current && (
+      <style>{`
+        @keyframes pdpFadeZoomIn {
+          from { opacity: 0; transform: scale(1.035); }
+          to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pdpSlideDownIn {
+          from { opacity: 0; transform: translateY(-32px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pdpSlideFromRightIn {
+          from { opacity: 0.92; transform: translateX(100%); }
+          to { opacity: 1; transform: translateX(0); }
+        }
+      `}</style>
+      {layers.map((layer, index) => (
         <img
-          src={current}
-          alt={alt}
-          className="pointer-events-none block h-full w-full object-cover will-change-transform"
-          style={{
-            ...transitionStyle,
-            opacity: isTransitioning ? 0 : 1,
-            transform: isTransitioning ? "scale(0.985)" : "scale(1)",
-          }}
-          draggable={false}
-        />
-      )}
-      {incoming && (
-        <img
-          src={incoming}
+          key={layer.id}
+          src={layer.src}
           alt={alt}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover will-change-transform"
           style={{
-            ...transitionStyle,
-            opacity: isTransitioning ? 1 : 0,
-            transform: isTransitioning ? "scale(1)" : "scale(1.035)",
+            zIndex: index + 1,
+            animation: layer.animate
+              ? `${animName} ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`
+              : undefined,
           }}
           draggable={false}
         />
-      )}
+      ))}
     </div>
   );
 }
@@ -1567,25 +1580,24 @@ export default function ProductDetails({ data }: { data?: any }) {
   }, [gallery, p.shades]);
 
   const layerSteps = useMemo(() => {
-    const rawSteps = Array.isArray(p.how_to_use) && p.how_to_use.length > 0
-      ? p.how_to_use.slice(0, 3)
-      : [
-        "Prep & prime lips cleanly before applying pigment.",
-        "Glide smoothly from the center of the lips outward for even payoff.",
-        "Layer a second coat for richer, editorial depth and lasting comfort.",
-      ];
+    const defaultDescriptions = [
+      "Prep & prime bare lips cleanly so pigment grips evenly without settling into lines.",
+      "Glide smoothly from the center of the lips outward for one-swipe couture payoff.",
+      "Layer a second coat or tap softly at the edges for rich, weightless dimension.",
+    ];
+    const customSteps = Array.isArray(p.how_to_use) ? p.how_to_use.filter(Boolean) : [];
     const stepLabels = ["prep", "glide", "layer"];
     const stepImages = [
       "/assets/images/editorial/lip-layer-model.jpg",
-      gallery[0] || resolveAsset(p.hero?.image) || "/assets/banners/lip_color.jpg",
+      gallery[1] || "/assets/banners/lip_color.jpg",
       "/assets/images/editorial/lip-texture-swirl.jpg",
     ];
-    return rawSteps.map((desc, idx) => ({
-      label: stepLabels[idx] || `step ${idx + 1}`,
-      desc,
-      img: stepImages[idx % stepImages.length],
+    return stepLabels.map((label, idx) => ({
+      label,
+      desc: customSteps[idx] || defaultDescriptions[idx],
+      img: stepImages[idx],
     }));
-  }, [gallery, p.hero?.image, p.how_to_use]);
+  }, [gallery, p.how_to_use]);
 
   if (loadingProduct && !sourceProduct) {
     return (
@@ -1637,6 +1649,8 @@ export default function ProductDetails({ data }: { data?: any }) {
                     src={heroSrc}
                     alt={`${p.title} image`}
                     className="absolute inset-0 h-full w-full"
+                    variant="slideLeft"
+                    durationMs={850}
                   />
                 )}
                 {heroOverlay && (
@@ -2086,42 +2100,59 @@ export default function ProductDetails({ data }: { data?: any }) {
 
       {/* ===== 2. SENSORY / FORMULA BREAKDOWN (50/50 SPLIT) ===== */}
       <section className="w-full px-2 sm:px-3 py-4" data-bg-key="sensory">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
-          <div className="flex flex-col justify-between rounded-[6px] bg-[#f3f2ef] p-6 sm:p-10 lg:p-12 min-h-[420px]">
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight leading-[1.15] text-neutral-900 max-w-md mb-8">
-              Nourishing PIGMENT with a couture FINISH.
-            </h2>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-stretch">
+          <div className="flex flex-col justify-between rounded-[6px] bg-[#f3f2ef] p-7 sm:p-10 lg:p-12 min-h-[480px] lg:min-h-[560px]">
+            <div className="space-y-4">
+              <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                THE FORMULA · CEVONNE COUTURE
+              </span>
+              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight leading-[1.12] text-neutral-800 max-w-lg">
+                Nourishing PIGMENT with a couture FINISH.
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-neutral-600 max-w-lg">
+                {p.subtitle ||
+                  "Weightless, high-impact color infused with hydrating actives — designed to cushion lips all day without cracking or feathering."}
+              </p>
+            </div>
 
-            <div className="divide-y divide-neutral-300/80 border-t border-b border-neutral-300/80 text-xs sm:text-sm">
-              <div className="grid grid-cols-[110px_1fr] gap-4 py-3.5 items-baseline">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-neutral-600">
+            <div className="mt-8 divide-y divide-neutral-300/80 border-t border-b border-neutral-300/80">
+              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+                <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   FEELS LIKE:
                 </span>
-                <span className="text-neutral-800">
+                <span className="text-sm sm:text-base text-neutral-700 text-right">
                   {p.finish || "Rich, cushiony velvet pigment that glides on effortlessly"}
                 </span>
               </div>
-              <div className="grid grid-cols-[110px_1fr] gap-4 py-3.5 items-baseline">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-neutral-600">
+              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+                <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   LOOKS LIKE:
                 </span>
-                <span className="text-neutral-800">
+                <span className="text-sm sm:text-base text-neutral-700 text-right">
                   {p.coverage || `True-to-tone ${activeShadeLabel} crafted for Indian undertones`}
                 </span>
               </div>
-              <div className="grid grid-cols-[110px_1fr] gap-4 py-3.5 items-baseline">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-neutral-600">
+              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+                <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
+                  WEAR:
+                </span>
+                <span className="text-sm sm:text-base text-neutral-700 text-right">
+                  Long-wearing, transfer-minimal &amp; non-drying comfort
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+                <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   SCENT:
                 </span>
-                <span className="text-neutral-800">
+                <span className="text-sm sm:text-base text-neutral-700 text-right">
                   {p.fragrance || "Clean, fragrance-minimal comfort formula"}
                 </span>
               </div>
-              <div className="grid grid-cols-[110px_1fr] gap-4 py-3.5 items-baseline">
-                <span className="font-semibold uppercase tracking-[0.14em] text-[11px] text-neutral-600">
+              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+                <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   FYI:
                 </span>
-                <span className="text-neutral-800">
+                <span className="text-sm sm:text-base text-neutral-700 text-right max-w-xs sm:max-w-md">
                   {Array.isArray(p.claims) && p.claims.length
                     ? p.claims.slice(0, 4).join(" • ")
                     : "Cruelty-Free • Vegan • Paraben-Free • Dermatologically Tested"}
@@ -2162,40 +2193,43 @@ export default function ProductDetails({ data }: { data?: any }) {
             </button>
           </div>
 
-          {/* Right: Warm Off-White Card with Vertical Label */}
-          <div className="relative rounded-[6px] bg-[#f3f2ef] px-6 sm:px-10 lg:px-14 py-12 sm:py-16 flex flex-col justify-center overflow-hidden min-h-[420px]">
+          {/* Right: Warm Off-White Card with Bold Vertical Label + Bottom-Aligned Content */}
+          <div className="relative rounded-[6px] bg-[#f3f2ef] px-7 sm:px-12 lg:px-16 py-10 sm:py-14 flex flex-col justify-end overflow-hidden min-h-[520px] lg:min-h-[620px]">
             <span
-              className="absolute left-4 top-6 text-[11px] font-semibold tracking-[0.28em] text-neutral-500 hidden sm:block"
-              style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+              className="absolute left-5 sm:left-8 top-8 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#635e58] hidden sm:block select-none"
+              style={{ writingMode: "vertical-rl", fontFamily: "'Russo One', sans-serif" }}
             >
               what&apos;s inside
             </span>
 
-            <div className="space-y-6 sm:pl-6">
-              <p className="text-sm leading-relaxed text-neutral-700 max-w-lg">
+            <div className="space-y-6 sm:pl-14 lg:pl-20 max-w-2xl">
+              <p className="text-base sm:text-lg leading-relaxed text-[#5e5953]">
                 {p.subtitle ||
                   p.longDescription ||
                   "Crafted with skin-conditioning actives that keep lips cushioned, smooth, and deeply hydrated."}
               </p>
 
               <div>
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-900 tracking-tight lowercase">
+                <h3
+                  className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#635e58] tracking-tight leading-[1.08] lowercase"
+                  style={{ fontFamily: "'Russo One', sans-serif" }}
+                >
                   {primaryIngredient?.name || "hyaluronic acid & squalane"}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base text-neutral-700 leading-relaxed">
+                <p className="mt-3 text-base sm:text-lg text-[#5e5953] leading-relaxed">
                   {primaryIngredient?.why ||
                     "Locks in lasting moisture and smooths fine lines for weightless, non-drying color."}
                 </p>
               </div>
 
-              {otherIngredientNames.length > 0 && (
-                <div className="pt-4 border-t border-neutral-300/80 text-xs sm:text-sm text-neutral-600">
-                  also made with{" "}
-                  <span className="font-semibold uppercase tracking-wide text-neutral-900">
-                    {otherIngredientNames.join(", ")}
-                  </span>
-                </div>
-              )}
+              <div className="pt-5 border-t border-neutral-400/50 text-sm sm:text-base text-[#5e5953]">
+                also made with{" "}
+                <span className="font-bold uppercase tracking-wide text-[#4a4540]">
+                  {otherIngredientNames.length > 0
+                    ? otherIngredientNames.join(", ")
+                    : "SHEA BUTTER, SQUALANE, VITAMIN E"}
+                </span>
+              </div>
             </div>
 
             {showFullIngredients && (
@@ -2225,13 +2259,13 @@ export default function ProductDetails({ data }: { data?: any }) {
 
       {/* ===== 4. INTERACTIVE LAYER YOUR LIPS (50/50 SPLIT) ===== */}
       <section className="w-full px-2 sm:px-3 py-4" data-bg-key="features">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
-          {/* Left: Step Switcher */}
-          <div className="rounded-[6px] bg-[#f3f2ef] p-8 sm:p-12 flex flex-col items-center justify-center text-center min-h-[420px]">
-            <span className="text-[11px] font-semibold tracking-[0.22em] text-neutral-600 uppercase mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-stretch">
+          {/* Left: Big Display Typography Step Switcher with slow inner-text color fill */}
+          <div className="rounded-[6px] bg-[#f3f2ef] p-8 sm:p-12 lg:p-14 flex flex-col items-center justify-center text-center h-[480px] lg:h-[calc(100vh-88px)] lg:min-h-[600px] lg:max-h-[920px]">
+            <span className="text-base sm:text-lg lg:text-xl font-bold tracking-[0.12em] text-[#5e5953] uppercase mb-6">
               LAYER YOUR LIPS
             </span>
-            <div className="flex flex-col gap-3 w-full max-w-xs">
+            <div className="flex flex-col items-center gap-2 sm:gap-3">
               {layerSteps.map((step, idx) => {
                 const isActive = activeLayerStep === idx;
                 return (
@@ -2240,29 +2274,66 @@ export default function ProductDetails({ data }: { data?: any }) {
                     type="button"
                     onClick={() => setActiveLayerStep(idx)}
                     onMouseEnter={() => setActiveLayerStep(idx)}
-                    className={`rounded-full py-3.5 px-8 text-2xl sm:text-3xl font-bold lowercase tracking-tight transition-all duration-200 cursor-pointer ${isActive
-                      ? "bg-neutral-900 text-white shadow-sm scale-[1.02]"
-                      : "bg-white/70 text-neutral-500 hover:bg-white hover:text-neutral-900"
-                      }`}
+                    className="group relative inline-block cursor-pointer select-none px-2 py-0.5 text-[52px] sm:text-[68px] lg:text-[82px] font-black leading-[0.95] tracking-tight lowercase"
+                    style={{ fontFamily: "'Russo One', sans-serif" }}
                   >
-                    {step.label}
+                    {/* Base muted text */}
+                    <span
+                      className="block transition-all duration-700"
+                      style={{
+                        color: isActive ? "transparent" : "#8c8881",
+                        WebkitTextStroke: isActive ? "1.5px #5e5953" : "0px transparent",
+                      }}
+                    >
+                      {step.label}
+                    </span>
+
+                    {/* Color-filling text layer (sweeps inside the letters) */}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 px-2 py-0.5 block transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{
+                        color: "#b36d74",
+                        WebkitTextStroke: "1.5px #5e5953",
+                        clipPath: isActive ? "inset(0 0 0 0)" : "inset(0 100% 0 0)",
+                      }}
+                    >
+                      {step.label}
+                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right: Editorial Model Photo with Callout */}
-          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] aspect-[4/5] lg:aspect-auto lg:min-h-[480px]">
+          {/* Right: Fixed-Height Editorial Photo with top-to-bottom slide reveal */}
+          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] h-[480px] lg:h-[calc(100vh-88px)] lg:min-h-[600px] lg:max-h-[920px]">
             <SmoothImage
               src={layerSteps[activeLayerStep]?.img || "/assets/images/editorial/lip-layer-model.jpg"}
               alt={layerSteps[activeLayerStep]?.label || "Lip layering step"}
-              className="h-full w-full"
+              className="absolute inset-0 h-full w-full"
+              variant="slideDown"
+              durationMs={650}
             />
-            <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 rounded-[6px] bg-white/90 backdrop-blur-md p-4 shadow-sm border border-black/5">
+
+            {/* Animated Callout Dot */}
+            <div className="hidden sm:flex items-center gap-2.5 absolute left-[12%] top-[42%] z-10 pointer-events-none">
+              <span className="relative flex h-4 w-4">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />
+                <span className="relative inline-flex rounded-full h-4 w-4 bg-white shadow-md ring-2 ring-black/15" />
+              </span>
+              <span className="rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-900 shadow-sm">
+                {layerSteps[activeLayerStep]?.label}
+              </span>
+            </div>
+
+            <div
+              key={`callout-${activeLayerStep}`}
+              className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 z-10 rounded-[6px] bg-white/90 backdrop-blur-md p-4 shadow-sm border border-black/5 animate-in fade-in slide-in-from-top-2 duration-500"
+            >
               <p className="text-xs sm:text-sm font-medium text-neutral-900">
                 <span className="uppercase tracking-[0.14em] text-[10px] text-neutral-500 mr-2">
-                  0{activeLayerStep + 1} · {layerSteps[activeLayerStep]?.label}
+                  {layerSteps[activeLayerStep]?.label}
                 </span>
                 {layerSteps[activeLayerStep]?.desc}
               </p>
