@@ -1567,6 +1567,8 @@ export default function ProductDetails({ data }: { data?: any }) {
   const [activeLayerStep, setActiveLayerStep] = useState(0);
   const [selectedRoutineKeys, setSelectedRoutineKeys] = useState<string[]>([]);
   const editorialCarouselRef = useRef<HTMLDivElement | null>(null);
+  const [swipeCursor, setSwipeCursor] = useState({ visible: false, x: 0, y: 0, dragging: false });
+  const swipeDragRef = useRef({ active: false, startX: 0, scrollLeft: 0 });
   const heroGridRef = useRef<HTMLElement | null>(null);
   const buyBoxRef = useRef<HTMLDivElement | null>(null);
 
@@ -2268,7 +2270,65 @@ export default function ProductDetails({ data }: { data?: any }) {
                 meet {activeShadeLabel} — {p.finish || "weightless couture lip color"}
               </h2>
             </div>
-            <div className="relative">
+            <div
+              className="relative select-none"
+              onMouseMove={(e) => {
+                const target = e.target as HTMLElement | null;
+                if (target?.closest("button")) {
+                  if (swipeCursor.visible) setSwipeCursor((s) => ({ ...s, visible: false }));
+                  return;
+                }
+                const rect = e.currentTarget.getBoundingClientRect();
+                setSwipeCursor((s) => ({
+                  ...s,
+                  visible: true,
+                  x: e.clientX - rect.left,
+                  y: e.clientY - rect.top,
+                }));
+                if (swipeDragRef.current.active && editorialCarouselRef.current) {
+                  const dx = e.clientX - swipeDragRef.current.startX;
+                  editorialCarouselRef.current.scrollLeft = swipeDragRef.current.scrollLeft - dx;
+                }
+              }}
+              onMouseDown={(e) => {
+                const target = e.target as HTMLElement | null;
+                if (target?.closest("button") || !editorialCarouselRef.current) return;
+                swipeDragRef.current = {
+                  active: true,
+                  startX: e.clientX,
+                  scrollLeft: editorialCarouselRef.current.scrollLeft,
+                };
+                setSwipeCursor((s) => ({ ...s, dragging: true }));
+              }}
+              onMouseUp={() => {
+                swipeDragRef.current.active = false;
+                setSwipeCursor((s) => ({ ...s, dragging: false }));
+              }}
+              onMouseLeave={() => {
+                swipeDragRef.current.active = false;
+                setSwipeCursor((s) => ({ ...s, visible: false, dragging: false }));
+              }}
+            >
+              {/* Rhode-style Large Frosted "swipe" Cursor Circle (keeps cursor visible in center) */}
+              <div
+                aria-hidden="true"
+                className={`hidden lg:flex items-center justify-center pointer-events-none absolute z-20 h-24 w-24 rounded-full bg-white/55 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] transition-opacity duration-200 ${
+                  swipeCursor.visible ? "opacity-100" : "opacity-0"
+                }`}
+                style={{
+                  left: `${swipeCursor.x}px`,
+                  top: `${swipeCursor.y}px`,
+                  transform: `translate(-50%, -50%) scale(${swipeCursor.dragging ? 0.92 : 1})`,
+                }}
+              >
+                <span
+                  className="text-sm font-bold tracking-tight text-[#5e5953] lowercase"
+                  style={{ fontFamily: "'Russo One', sans-serif" }}
+                >
+                  swipe
+                </span>
+              </div>
+
               <button
                 type="button"
                 onClick={() => editorialCarouselRef.current?.scrollBy({ left: -340, behavior: "smooth" })}
@@ -2280,7 +2340,7 @@ export default function ProductDetails({ data }: { data?: any }) {
 
               <div
                 ref={editorialCarouselRef}
-                className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar scroll-smooth"
+                className="flex gap-3 sm:gap-4 overflow-x-auto pb-2 snap-x snap-mandatory no-scrollbar cursor-default"
               >
                 {editorialGallery.map((imgUrl, idx) => (
                   <div
@@ -2290,7 +2350,8 @@ export default function ProductDetails({ data }: { data?: any }) {
                     <img
                       src={imgUrl}
                       alt={`${p.title} look ${idx + 1}`}
-                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                      className="pointer-events-none h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                      draggable={false}
                       loading="lazy"
                     />
                   </div>
