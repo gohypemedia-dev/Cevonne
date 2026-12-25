@@ -1778,8 +1778,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 {/* Title + Subtitle + Rating */}
                 <header className="space-y-2.5">
                   <h1
-                    className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.05] text-[#635e58] lowercase"
-                    style={{ fontFamily: "'Russo One', sans-serif" }}
+                    className="font-sans text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.05] text-[#635e58] lowercase"
                   >
                     {p.title}
                   </h1>
@@ -2266,7 +2265,7 @@ export default function ProductDetails({ data }: { data?: any }) {
         <section className="w-full px-2 sm:px-3 py-4" data-bg-key="gallery">
           <div className="rounded-[6px] bg-[#f3f2ef] p-5 sm:p-8 lg:p-10">
             <div className="flex items-center justify-between gap-4 mb-6">
-              <h2 className="text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-neutral-900 lowercase">
+              <h2 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-neutral-900 lowercase">
                 meet {activeShadeLabel} — {p.finish || "weightless couture lip color"}
               </h2>
             </div>
@@ -2322,8 +2321,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 }}
               >
                 <span
-                  className="text-sm font-bold tracking-tight text-[#5e5953] lowercase"
-                  style={{ fontFamily: "'Russo One', sans-serif" }}
+                  className="font-sans text-sm font-bold tracking-tight text-[#5e5953] lowercase"
                 >
                   swipe
                 </span>
@@ -2374,12 +2372,12 @@ export default function ProductDetails({ data }: { data?: any }) {
       {/* ===== 2. SENSORY / FORMULA BREAKDOWN (50/50 SPLIT) ===== */}
       <section className="w-full px-2 sm:px-3 py-4" data-bg-key="sensory">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-stretch">
-          <div className="flex flex-col justify-between rounded-[6px] bg-[#f3f2ef] p-7 sm:p-10 lg:p-12 min-h-[480px] lg:min-h-[560px]">
-            <div className="space-y-4">
+          <div className="flex flex-col justify-between rounded-[6px] bg-[#f3f2ef] p-6 sm:p-8 lg:p-10 min-h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px] lg:overflow-y-auto scrollbar-visible">
+            <div className="space-y-3">
               <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
                 THE FORMULA · CEVONNE COUTURE
               </span>
-              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-medium tracking-tight leading-[1.12] text-neutral-800 max-w-lg">
+              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight leading-[1.12] text-neutral-800 max-w-lg">
                 Nourishing PIGMENT with a couture FINISH.
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-neutral-600 max-w-lg">
@@ -2388,8 +2386,8 @@ export default function ProductDetails({ data }: { data?: any }) {
               </p>
             </div>
 
-            <div className="mt-8 divide-y divide-neutral-300/80 border-t border-b border-neutral-300/80">
-              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+            <div className="mt-4 divide-y divide-neutral-300/80 border-t border-b border-neutral-300/80">
+              <div className="flex items-baseline justify-between gap-6 py-3 sm:py-3.5">
                 <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   FEELS LIKE:
                 </span>
@@ -2397,7 +2395,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                   {p.finish || "Rich, cushiony velvet pigment that glides on effortlessly"}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+              <div className="flex items-baseline justify-between gap-6 py-3 sm:py-3.5">
                 <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   LOOKS LIKE:
                 </span>
@@ -2405,7 +2403,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                   {p.coverage || `True-to-tone ${activeShadeLabel} crafted for Indian undertones`}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+              <div className="flex items-baseline justify-between gap-6 py-3 sm:py-3.5">
                 <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   WEAR:
                 </span>
@@ -2413,7 +2411,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                   Long-wearing, transfer-minimal &amp; non-drying comfort
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+              <div className="flex items-baseline justify-between gap-6 py-3 sm:py-3.5">
                 <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   SCENT:
                 </span>
@@ -2421,7 +2419,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                   {p.fragrance || "Clean, fragrance-minimal comfort formula"}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between gap-6 py-4 sm:py-5">
+              <div className="flex items-baseline justify-between gap-6 py-3 sm:py-3.5">
                 <span className="font-bold uppercase tracking-[0.14em] text-xs sm:text-[13px] text-neutral-800 flex-shrink-0">
                   FYI:
                 </span>
@@ -2434,7 +2432,7 @@ export default function ProductDetails({ data }: { data?: any }) {
             </div>
           </div>
 
-          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] aspect-[4/5] lg:aspect-auto lg:min-h-[480px]">
+          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <img
               src={heroSrc || "/assets/images/editorial/lip-layer-model.jpg"}
               alt={`${p.title} editorial`}
@@ -2447,9 +2445,9 @@ export default function ProductDetails({ data }: { data?: any }) {
 
       {/* ===== 3. WHAT'S INSIDE / INGREDIENTS (50/50 SPLIT) ===== */}
       <section className="w-full px-2 sm:px-3 py-4" data-bg-key="ingredients">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-stretch">
           {/* Left: Macro Texture Swirl + Full Ingredients Pill */}
-          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] aspect-[4/5] lg:aspect-auto lg:min-h-[500px]">
+          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <img
               src="/assets/images/editorial/lip-texture-swirl.jpg"
               alt="Lip formula texture swirl"
@@ -2467,10 +2465,10 @@ export default function ProductDetails({ data }: { data?: any }) {
           </div>
 
           {/* Right: Warm Off-White Card with Bold Vertical Label + Bottom-Aligned Content */}
-          <div className="relative rounded-[6px] bg-[#f3f2ef] px-7 sm:px-12 lg:px-16 py-10 sm:py-14 flex flex-col justify-end overflow-hidden min-h-[520px] lg:min-h-[620px]">
+          <div className="relative rounded-[6px] bg-[#f3f2ef] px-7 sm:px-12 lg:px-16 py-8 sm:py-12 flex flex-col justify-end overflow-hidden min-h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <span
-              className="absolute left-5 sm:left-8 top-8 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#635e58] hidden sm:block select-none"
-              style={{ writingMode: "vertical-rl", fontFamily: "'Russo One', sans-serif" }}
+              className="font-sans absolute left-5 sm:left-8 top-8 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#635e58] hidden sm:block select-none"
+              style={{ writingMode: "vertical-rl" }}
             >
               what&apos;s inside
             </span>
@@ -2484,8 +2482,7 @@ export default function ProductDetails({ data }: { data?: any }) {
 
               <div>
                 <h3
-                  className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#635e58] tracking-tight leading-[1.08] lowercase"
-                  style={{ fontFamily: "'Russo One', sans-serif" }}
+                  className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#635e58] tracking-tight leading-[1.08] lowercase"
                 >
                   {primaryIngredient?.name || "hyaluronic acid & squalane"}
                 </h3>
@@ -2515,7 +2512,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 >
                   <X className="h-4 w-4" />
                 </button>
-                <h3 className="text-2xl sm:text-3xl font-bold text-neutral-900 lowercase">
+                <h3 className="font-sans text-2xl sm:text-3xl font-bold text-neutral-900 lowercase">
                   {p.ingredientsTitle || "full ingredients"}
                 </h3>
                 <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line">
@@ -2534,7 +2531,7 @@ export default function ProductDetails({ data }: { data?: any }) {
       <section className="w-full px-2 sm:px-3 py-4" data-bg-key="features">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 items-stretch">
           {/* Left: Big Display Typography Step Switcher with slow inner-text color fill */}
-          <div className="rounded-[6px] bg-[#f3f2ef] p-8 sm:p-12 lg:p-14 flex flex-col items-center justify-center text-center h-[480px] lg:h-[calc(100vh-88px)] lg:min-h-[600px] lg:max-h-[920px]">
+          <div className="rounded-[6px] bg-[#f3f2ef] p-8 sm:p-12 lg:p-14 flex flex-col items-center justify-center text-center h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <span className="text-base sm:text-lg lg:text-xl font-bold tracking-[0.12em] text-[#5e5953] uppercase mb-6">
               LAYER YOUR LIPS
             </span>
@@ -2547,8 +2544,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                     type="button"
                     onClick={() => setActiveLayerStep(idx)}
                     onMouseEnter={() => setActiveLayerStep(idx)}
-                    className="group relative inline-block cursor-pointer select-none px-2 py-0.5 text-[52px] sm:text-[68px] lg:text-[82px] font-black leading-[0.95] tracking-tight lowercase"
-                    style={{ fontFamily: "'Russo One', sans-serif" }}
+                    className="font-sans group relative inline-block cursor-pointer select-none px-2 py-0.5 text-[52px] sm:text-[68px] lg:text-[82px] font-black leading-[0.95] tracking-tight lowercase"
                   >
                     {/* Base muted text */}
                     <span
@@ -2580,7 +2576,7 @@ export default function ProductDetails({ data }: { data?: any }) {
           </div>
 
           {/* Right: Fixed-Height Editorial Photo with top-to-bottom slide reveal */}
-          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] h-[480px] lg:h-[calc(100vh-88px)] lg:min-h-[600px] lg:max-h-[920px]">
+          <div className="relative overflow-hidden rounded-[6px] bg-[#f3f2ef] h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <SmoothImage
               src={layerSteps[activeLayerStep]?.img || "/assets/images/editorial/lip-layer-model.jpg"}
               alt={layerSteps[activeLayerStep]?.label || "Lip layering step"}
@@ -2631,7 +2627,7 @@ export default function ProductDetails({ data }: { data?: any }) {
             >
               <div className="absolute bottom-0 left-0 w-full p-6 sm:p-10 md:p-14 text-white">
                 <div className="pointer-events-none max-w-xl">
-                  <h3 className="text-3xl font-bold md:text-5xl mb-3 tracking-tight text-white lowercase">
+                  <h3 className="font-sans text-3xl font-bold md:text-5xl mb-3 tracking-tight text-white lowercase">
                     {p.videoTitle}
                   </h3>
                   {p.videoDescription && (
@@ -2651,7 +2647,7 @@ export default function ProductDetails({ data }: { data?: any }) {
         <section className="w-full px-2 sm:px-3 py-4" data-bg-key="shades">
           <div className="rounded-[6px] bg-[#f3f2ef] p-6 sm:p-10 lg:p-12">
             <div className="flex items-center justify-between gap-3 mb-6">
-              <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 lowercase">
+              <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 lowercase">
                 explore shades
               </h2>
               <div className="hidden md:flex items-center gap-2">
@@ -2726,7 +2722,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                           <img src={resolveAsset(s.thumb)} alt={s.name} className="h-full w-full object-cover rounded-full" />
                         )}
                       </span>
-                      <h3 className="text-sm sm:text-base font-semibold text-neutral-900">{s.name}</h3>
+                      <h3 className="font-sans text-sm sm:text-base font-semibold text-neutral-900">{s.name}</h3>
                     </div>
                     {s.desc && <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600">{s.desc}</p>}
                   </div>
@@ -2797,7 +2793,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 ) : hasPurchased ? (
                   <form className="rounded-[6px] bg-white p-5 space-y-3" onSubmit={handleSubmitReview}>
                     <div className="flex items-center justify-between">
-                      <h3 className="font-semibold text-sm text-neutral-900">
+                      <h3 className="font-sans font-semibold text-sm text-neutral-900">
                         {editingReviewId ? "Edit your review" : "Write a review"}
                       </h3>
                       {myReview && !editingReviewId && (
@@ -2895,7 +2891,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                       <AvatarFallback>{r.author?.[0]}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <h4 className="font-semibold text-sm text-neutral-900 leading-tight">{r.author}</h4>
+                      <h4 className="font-sans font-semibold text-sm text-neutral-900 leading-tight">{r.author}</h4>
                       {(r.verified || (r.userId === user?.id && hasPurchased)) && (
                         <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
                           <CheckCircle2 className="h-3 w-3" /> Verified Buyer
@@ -2964,42 +2960,24 @@ export default function ProductDetails({ data }: { data?: any }) {
         </div>
       </section>
 
-      {/* ===== 8. YOU MAY ALSO LIKE (RHODE-STYLE ROUNDED CARDS) ===== */}
+      {/* ===== 8. YOU MAY ALSO LIKE (HOME-STYLE PRODUCT CARDS) ===== */}
       {!!relatedProducts.length && (
-        <section className="w-full px-2 sm:px-3 py-8 pb-16" data-bg-key="recommendations">
-          <div className="flex items-center justify-between mb-6 px-1">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 lowercase">
+        <section className="w-full bg-white px-0 py-10 pb-16" data-bg-key="recommendations">
+          <div className="flex items-center justify-between mb-6 px-4">
+            <h2 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 lowercase">
               you may also like
             </h2>
           </div>
 
-          <div className="flex w-full snap-x snap-mandatory gap-3 sm:gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:pb-0 lg:grid-cols-4 no-scrollbar">
+          <div className="flex w-full snap-x snap-mandatory gap-0 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:pb-0 lg:grid-cols-4 no-scrollbar">
             {relatedProducts.map((rp, i) => {
               const rpHero = pickProductImage(rp);
               const rpCurrency = rp.pricing?.currency === "INR" || !rp.pricing?.currency ? "₹" : (rp.currency || p.currency || "₹");
               const rawRpPrice = Number(rp.pricing?.price ?? rp.price ?? rp.basePrice);
               const rpPrice = Number.isFinite(rawRpPrice) && rawRpPrice > 0 ? rawRpPrice : 899;
               const rpKey = rp.slug || rp.id || `rp-${i}`;
+              const rpBadge = rp.badges?.find((b) => b?.type === "marketing")?.label;
               const isWishlisted = wishlist.some((w) => w.key === rpKey || w.id === rp.id || w.slug === rp.slug);
-
-              const handleAddRelatedToCart = (e: React.MouseEvent) => {
-                e.preventDefault();
-                e.stopPropagation();
-                addToCart({
-                  key: rpKey,
-                  id: rp.id || rpKey,
-                  slug: rp.slug || rp.id,
-                  name: rp.name || rp.title || "Product",
-                  productName: rp.name || rp.title || "Product",
-                  price: rpPrice,
-                  currency: rpCurrency,
-                  image: rpHero,
-                  thumb: rpHero,
-                  quantity: 1,
-                });
-                toast.success(`${rp.name || "Product"} added to bag`);
-                openDrawer("cart");
-              };
 
               const handleToggleRelatedWishlist = (e: React.MouseEvent) => {
                 e.preventDefault();
@@ -3023,74 +3001,121 @@ export default function ProductDetails({ data }: { data?: any }) {
                 }
               };
 
+              const handleVirtualTryOn = (e: React.MouseEvent) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const shadeId = rp.shades?.[0]?.id || rp.defaultShadeId;
+                if (shadeId) {
+                  navigate(`/ar/lipstick?shade=${encodeURIComponent(shadeId)}`);
+                } else {
+                  navigate("/ar/lipstick");
+                }
+              };
+
               return (
-                <Link
-                  to={`/product/${rp.slug || rp.id || ""}`}
+                <div
                   key={(rp.id || rp.slug || "rp") + i}
-                  className="group relative flex min-w-[78vw] sm:min-w-0 flex-col justify-between overflow-hidden rounded-[6px] bg-[#f3f2ef] p-4 snap-center transition-all duration-300 hover:shadow-md"
+                  className="relative flex min-w-[85vw] flex-col justify-between overflow-hidden bg-white text-center snap-center sm:min-w-0 group"
                 >
-                  {/* Top Bar: Tag + Wishlist */}
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-neutral-700">
-                      {rp.finish || "Cevonne"}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleToggleRelatedWishlist}
-                      className={`p-1.5 rounded-full bg-white/80 hover:bg-white transition-colors z-20 cursor-pointer ${isWishlisted ? "text-rose-500" : "text-neutral-600 hover:text-rose-500"
+                  {/* Background behind everything */}
+                  <img
+                    src={STATIC_ASSETS.cardBackground}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+
+                  {/* Card content (wrapped with Link to details) */}
+                  <Link
+                    to={`/product/${rp.slug || rp.id || ""}`}
+                    className="relative z-10 flex h-full flex-col justify-between"
+                  >
+                    {/* Image area - Full Card Edge-to-Edge */}
+                    <div className="relative w-full aspect-[4/5] overflow-hidden flex items-center justify-center bg-[#f7f6f2]/40">
+                      <img
+                        src={rpHero}
+                        alt={rp.name}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+
+                      {/* Virtual Try On Button */}
+                      <button
+                        type="button"
+                        aria-label="Open Virtual Try On in AR"
+                        className="absolute left-2 top-2 z-20 flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-neutral-900 bg-white/85 hover:bg-white active:scale-95 backdrop-blur-sm rounded-full shadow-xs border border-black/5 hover:border-black/20 transition-all cursor-pointer group/vto"
+                        onClick={handleVirtualTryOn}
+                      >
+                        <Video className="h-3.5 w-3.5 text-neutral-800 group-hover/vto:text-rose-600 transition-colors" />
+                        <span>Virtual Try On</span>
+                      </button>
+
+                      {/* Wishlist */}
+                      <button
+                        type="button"
+                        aria-label="Add to wishlist"
+                        className={`absolute right-2 top-2 z-20 p-1.5 rounded-full bg-white/80 hover:bg-white backdrop-blur transition-all shadow-xs cursor-pointer ${
+                          isWishlisted ? "text-rose-500" : "text-neutral-700 hover:text-rose-500"
                         }`}
-                      aria-label="Save to wishlist"
-                    >
-                      <Heart className={`h-3.5 w-3.5 ${isWishlisted ? "fill-rose-500 text-rose-500" : ""}`} />
-                    </button>
-                  </div>
+                        onClick={handleToggleRelatedWishlist}
+                      >
+                        <Heart className={`h-4 w-4 ${isWishlisted ? "fill-rose-500 text-rose-500" : ""}`} />
+                      </button>
 
-                  {/* Image with Rhode-style hover crossfade */}
-                  <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-white mb-4">
-                    <img
-                      src={rpHero}
-                      alt={rp.name}
-                      className="h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    {(() => {
-                      const secondImg =
-                        rp.media?.gallery?.[1]?.url ||
-                        rp.images?.[1]?.url ||
-                        (Array.isArray(rp.gallery) && rp.gallery[1] ? (typeof rp.gallery[1] === "string" ? rp.gallery[1] : rp.gallery[1]?.url) : "");
-                      const resolvedSecond = secondImg ? resolveAsset(secondImg) : "";
-                      if (!resolvedSecond || resolvedSecond === rpHero) return null;
-                      return (
-                        <img
-                          src={resolvedSecond}
-                          alt={`${rp.name} alternate`}
-                          className="absolute inset-0 h-full w-full object-cover opacity-0 scale-105 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:scale-100"
-                          loading="lazy"
-                        />
-                      );
-                    })()}
-                  </div>
+                      {/* Left arrow */}
+                      <button
+                        type="button"
+                        className="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center p-1 rounded-full bg-white/70 hover:bg-white text-neutral-800 backdrop-blur-sm shadow-xs transition-opacity"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                        }}
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
 
-                  {/* Details + Full-Width Rhode Pill CTA */}
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-xs sm:text-sm font-semibold uppercase tracking-wide text-neutral-900 line-clamp-1">
-                        {rp.name}
-                      </h3>
-                      <span className="text-xs sm:text-sm font-semibold text-neutral-900 flex-shrink-0">
-                        {rpCurrency}{rpPrice.toLocaleString("en-IN")}
-                      </span>
+                      {/* Right arrow */}
+                      <button
+                        type="button"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center p-1 rounded-full bg-white/70 hover:bg-white text-neutral-800 backdrop-blur-sm shadow-xs transition-opacity"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                        }}
+                        aria-label="Next image"
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={handleAddRelatedToCart}
-                      className="w-full rounded-full border border-neutral-900 bg-transparent py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-900 hover:bg-neutral-900 hover:text-white transition-colors cursor-pointer"
-                    >
-                      ADD TO BAG — {rpCurrency}{rpPrice.toLocaleString("en-IN")}
-                    </button>
-                  </div>
-                </Link>
+                    {/* Details */}
+                    <div className="mt-2 px-4 pb-6 text-sm text-left">
+                      <p className="text-[12px] leading-none text-neutral-500">
+                        {rpBadge || "New • Refillable"}
+                      </p>
+                      <div className="mt-1 flex items-center justify-between">
+                        <h3 className="font-sans text-[14px] font-medium text-neutral-800">
+                          {rp.name}
+                        </h3>
+                        <div className="flex items-center gap-1">
+                          {rpPrice ? (
+                            <span className="text-sm font-semibold">
+                              {rpCurrency} {rpPrice}
+                            </span>
+                          ) : (
+                            <>
+                              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#AD0F23]" />
+                              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#BF4A57]" />
+                              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#8E0F1E]" />
+                              <span className="ml-2 text-[12px] leading-none text-neutral-600">+ 24</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
               );
             })}
           </div>
@@ -3125,7 +3150,7 @@ function StickyProductBar({ product, activeShade, activeShadeLabel, isOutOfStock
             />
           )}
           <div className="min-w-0">
-            <h4 className="font-semibold text-xs sm:text-sm text-neutral-900 truncate lowercase">
+            <h4 className="font-sans font-semibold text-xs sm:text-sm text-neutral-900 truncate lowercase">
               {product.title}
             </h4>
             <div className="flex items-center gap-2">
