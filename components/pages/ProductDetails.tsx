@@ -1778,7 +1778,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 {/* Title + Subtitle + Rating */}
                 <header className="space-y-2.5">
                   <h1
-                    className="font-sans text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.05] text-[#635e58] lowercase"
+                    className="font-serif text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight leading-[1.05] text-[#635e58] lowercase"
                   >
                     {p.title}
                   </h1>
@@ -2265,7 +2265,7 @@ export default function ProductDetails({ data }: { data?: any }) {
         <section className="w-full px-2 sm:px-3 py-4" data-bg-key="gallery">
           <div className="rounded-[6px] bg-[#f3f2ef] p-5 sm:p-8 lg:p-10">
             <div className="flex items-center justify-between gap-4 mb-6">
-              <h2 className="font-sans text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-neutral-900 lowercase">
+              <h2 className="font-serif text-xl sm:text-2xl lg:text-[28px] font-bold tracking-tight text-neutral-900 lowercase">
                 meet {activeShadeLabel} — {p.finish || "weightless couture lip color"}
               </h2>
             </div>
@@ -2321,7 +2321,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 }}
               >
                 <span
-                  className="font-sans text-sm font-bold tracking-tight text-[#5e5953] lowercase"
+                  className="font-serif italic text-sm font-bold tracking-tight text-[#5e5953] lowercase"
                 >
                   swipe
                 </span>
@@ -2377,7 +2377,7 @@ export default function ProductDetails({ data }: { data?: any }) {
               <span className="inline-block text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-500">
                 THE FORMULA · CEVONNE COUTURE
               </span>
-              <h2 className="font-sans text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight leading-[1.12] text-neutral-800 max-w-lg">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[40px] font-medium tracking-tight leading-[1.12] text-neutral-800 max-w-lg">
                 Nourishing PIGMENT with a couture FINISH.
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-neutral-600 max-w-lg">
@@ -2467,7 +2467,7 @@ export default function ProductDetails({ data }: { data?: any }) {
           {/* Right: Warm Off-White Card with Bold Vertical Label + Bottom-Aligned Content */}
           <div className="relative rounded-[6px] bg-[#f3f2ef] px-7 sm:px-12 lg:px-16 py-8 sm:py-12 flex flex-col justify-end overflow-hidden min-h-[460px] lg:h-[calc(100vh-88px)] lg:min-h-[480px] lg:max-h-[760px]">
             <span
-              className="font-sans absolute left-5 sm:left-8 top-8 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#635e58] hidden sm:block select-none"
+              className="font-serif absolute left-5 sm:left-8 top-8 text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-[#635e58] hidden sm:block select-none"
               style={{ writingMode: "vertical-rl" }}
             >
               what&apos;s inside
@@ -2482,7 +2482,7 @@ export default function ProductDetails({ data }: { data?: any }) {
 
               <div>
                 <h3
-                  className="font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#635e58] tracking-tight leading-[1.08] lowercase"
+                  className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#635e58] tracking-tight leading-[1.08] lowercase"
                 >
                   {primaryIngredient?.name || "hyaluronic acid & squalane"}
                 </h3>
@@ -2512,7 +2512,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                 >
                   <X className="h-4 w-4" />
                 </button>
-                <h3 className="font-sans text-2xl sm:text-3xl font-bold text-neutral-900 lowercase">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-neutral-900 lowercase">
                   {p.ingredientsTitle || "full ingredients"}
                 </h3>
                 <p className="text-sm text-neutral-700 leading-relaxed whitespace-pre-line">
@@ -2544,7 +2544,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                     type="button"
                     onClick={() => setActiveLayerStep(idx)}
                     onMouseEnter={() => setActiveLayerStep(idx)}
-                    className="font-sans group relative inline-block cursor-pointer select-none px-2 py-0.5 text-[52px] sm:text-[68px] lg:text-[82px] font-black leading-[0.95] tracking-tight lowercase"
+                    className="font-serif group relative inline-block cursor-pointer select-none px-2 py-0.5 text-[52px] sm:text-[68px] lg:text-[82px] font-black leading-[0.95] tracking-tight lowercase"
                   >
                     {/* Base muted text */}
                     <span
@@ -2600,8 +2600,8 @@ export default function ProductDetails({ data }: { data?: any }) {
               key={`callout-${activeLayerStep}`}
               className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 z-10 rounded-[6px] bg-white/90 backdrop-blur-md p-4 shadow-sm border border-black/5 animate-in fade-in slide-in-from-top-2 duration-500"
             >
-              <p className="text-xs sm:text-sm font-medium text-neutral-900">
-                <span className="uppercase tracking-[0.14em] text-[10px] text-neutral-500 mr-2">
+              <p className="font-serif italic text-xs sm:text-sm font-medium text-neutral-900">
+                <span className="font-sans not-italic uppercase tracking-[0.14em] text-[10px] text-neutral-500 mr-2">
                   {layerSteps[activeLayerStep]?.label}
                 </span>
                 {layerSteps[activeLayerStep]?.desc}
@@ -2627,7 +2627,7 @@ export default function ProductDetails({ data }: { data?: any }) {
             >
               <div className="absolute bottom-0 left-0 w-full p-6 sm:p-10 md:p-14 text-white">
                 <div className="pointer-events-none max-w-xl">
-                  <h3 className="font-sans text-3xl font-bold md:text-5xl mb-3 tracking-tight text-white lowercase">
+                  <h3 className="font-serif text-3xl font-bold md:text-5xl mb-3 tracking-tight text-white lowercase">
                     {p.videoTitle}
                   </h3>
                   {p.videoDescription && (
@@ -2647,7 +2647,7 @@ export default function ProductDetails({ data }: { data?: any }) {
         <section className="w-full px-2 sm:px-3 py-4" data-bg-key="shades">
           <div className="rounded-[6px] bg-[#f3f2ef] p-6 sm:p-10 lg:p-12">
             <div className="flex items-center justify-between gap-3 mb-6">
-              <h2 className="font-sans text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 lowercase">
+              <h2 className="font-serif text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 lowercase">
                 explore shades
               </h2>
               <div className="hidden md:flex items-center gap-2">
@@ -2722,9 +2722,9 @@ export default function ProductDetails({ data }: { data?: any }) {
                           <img src={resolveAsset(s.thumb)} alt={s.name} className="h-full w-full object-cover rounded-full" />
                         )}
                       </span>
-                      <h3 className="font-sans text-sm sm:text-base font-semibold text-neutral-900">{s.name}</h3>
+                      <h3 className="font-serif text-sm sm:text-base font-semibold text-neutral-900">{s.name}</h3>
                     </div>
-                    {s.desc && <p className="mt-2 text-xs sm:text-sm leading-relaxed text-neutral-600">{s.desc}</p>}
+                    {s.desc && <p className="mt-2 font-serif italic text-xs sm:text-sm leading-relaxed text-neutral-600">{s.desc}</p>}
                   </div>
                 ))}
               </div>
@@ -2964,7 +2964,7 @@ export default function ProductDetails({ data }: { data?: any }) {
       {!!relatedProducts.length && (
         <section className="w-full bg-white px-0 py-10 pb-16" data-bg-key="recommendations">
           <div className="flex items-center justify-between mb-6 px-4">
-            <h2 className="font-sans text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 lowercase">
+            <h2 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 lowercase">
               you may also like
             </h2>
           </div>
@@ -3095,7 +3095,7 @@ export default function ProductDetails({ data }: { data?: any }) {
                         {rpBadge || "New • Refillable"}
                       </p>
                       <div className="mt-1 flex items-center justify-between">
-                        <h3 className="font-sans text-[14px] font-medium text-neutral-800">
+                        <h3 className="font-serif text-[14px] font-medium text-neutral-800">
                           {rp.name}
                         </h3>
                         <div className="flex items-center gap-1">
@@ -3150,7 +3150,7 @@ function StickyProductBar({ product, activeShade, activeShadeLabel, isOutOfStock
             />
           )}
           <div className="min-w-0">
-            <h4 className="font-sans font-semibold text-xs sm:text-sm text-neutral-900 truncate lowercase">
+            <h4 className="font-serif font-semibold text-xs sm:text-sm text-neutral-900 truncate lowercase">
               {product.title}
             </h4>
             <div className="flex items-center gap-2">

@@ -56,7 +56,7 @@ const ProductCard = () => {
   return (
     <section className="w-full bg-white px-0 py-10">
       <div className="mx-auto mb-8 max-w-2xl px-4 text-center sm:mb-10">
-        <h2 className="font-sans text-[26px] font-normal leading-tight tracking-tight text-neutral-950 sm:text-[32px]">
+        <h2 className="font-serif text-[26px] font-normal leading-tight tracking-tight text-neutral-950 sm:text-[32px]">
           Explore Cevonne&apos;s Beauty Essentials
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm font-normal leading-relaxed text-neutral-500 sm:text-[15px]">

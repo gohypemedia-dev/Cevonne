@@ -33,7 +33,7 @@ const HeroSection = ({
             </p>
           ) : null}
 
-          <h1 className="mb-3 max-w-3xl text-balance font-sans text-[22px] font-normal leading-none tracking-tight sm:text-[26px] md:mb-4 md:text-[34px]">
+          <h1 className="mb-3 max-w-3xl text-balance font-serif text-[22px] font-normal leading-none tracking-tight sm:text-[26px] md:mb-4 md:text-[34px]">
             {title}
           </h1>
 

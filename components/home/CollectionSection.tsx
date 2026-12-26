@@ -66,7 +66,7 @@ const CollectionSection = () => {
   return (
     <section className="w-full bg-white px-0 py-14 sm:py-16 md:py-20">
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
-        <h2 className="mx-auto mb-9 max-w-none text-center font-sans text-[25px] font-normal leading-[1.2] tracking-tight text-neutral-950 sm:mb-11 sm:whitespace-nowrap sm:text-[30px] md:text-[34px]">
+        <h2 className="mx-auto mb-9 max-w-none text-center font-serif text-[25px] font-normal leading-[1.2] tracking-tight text-neutral-950 sm:mb-11 sm:whitespace-nowrap sm:text-[30px] md:text-[34px]">
           Explore Cevonne&apos;s Signature Collections
         </h2>
 

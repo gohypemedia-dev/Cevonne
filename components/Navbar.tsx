@@ -269,7 +269,7 @@ const Navbar = () => {
               aria-label="Search"
             >
               <Search className="h-5 w-5" strokeWidth={1.5} />
-              <span className="hidden sm:inline">{t("nav.search")}</span>
+              <span className="hidden sm:inline font-serif">{t("nav.search")}</span>
             </Link>
           </div>
 
@@ -303,7 +303,7 @@ const Navbar = () => {
               href="https://wa.me/917061009669"
               target="_blank"
               rel="noopener noreferrer"
-              className={`hidden md:inline text-sm hover:opacity-80 transition-colors duration-300 ${textClass}`}
+              className={`hidden md:inline font-serif text-sm hover:opacity-80 transition-colors duration-300 ${textClass}`}
               aria-label="Call Us"
             >
               {t("nav.callUs")}
